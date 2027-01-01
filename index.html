@@ -21,13 +21,10 @@
   }
   canvas#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
   main{position:relative; z-index:1; text-align:center; padding:24px 24px 90px; max-width:720px}
-  .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:18px; font-weight:800; color:#ffd66b; margin:0 0 10px; text-shadow:0 0 calc(var(--flash) * 14px) rgba(255,214,107,.95)}
+  .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:14px; font-weight:700; color:#ffd66b; margin:0 0 10px; text-shadow:0 0 calc(var(--flash) * 14px) rgba(255,214,107,.95)}
   h1{
     margin:0; font-size:clamp(40px,9vw,88px); line-height:1.05; font-weight:800;
-    background:linear-gradient(90deg,#ffd66b,#ff8fd1,#8fd3ff,#ffd66b);
-    background-size:300% 100%;
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:shine 6s linear infinite;
+    color:#f8f4ea; letter-spacing:-.01em;
     /* lit up by nearby bursts */
     filter:drop-shadow(0 0 calc(var(--flash) * 24px) rgba(255,220,150,.95));
   }
@@ -37,15 +34,15 @@
     text-shadow:0 0 calc(var(--flash) * 14px) rgba(255,214,107,.95);
   }
 
-  .count{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .count{display:flex; gap:8px; justify-content:center; flex-wrap:nowrap; width:100%; max-width:400px; margin:0 auto}
   .count div{
-    min-width:84px; padding:14px 10px; border-radius:16px;
+    flex:1 1 0; min-width:0; padding:12px 4px; border-radius:14px;
     background:rgba(255,255,255,.05); border:1px solid rgba(255,214,107,.25);
-    box-shadow:0 0 calc(var(--flash) * 28px) rgba(255,200,120,.7);
+    box-shadow:none;
   }
-  .count span{display:block; font-size:clamp(28px,6vw,44px); font-weight:700; font-variant-numeric:tabular-nums; color:#ffd66b;
+  .count span{display:block; font-size:clamp(20px,7vw,40px); font-weight:700; font-variant-numeric:tabular-nums; color:#ffd66b;
     text-shadow:0 0 calc(var(--flash) * 16px) rgba(255,214,107,.95);}
-  .count small{display:block; text-transform:uppercase; letter-spacing:.15em; font-size:11px; color:#9d99bd; margin-top:4px}
+  .count small{display:block; text-transform:uppercase; letter-spacing:.08em; font-size:clamp(9px,2.6vw,11px); white-space:nowrap; color:#9d99bd; margin-top:4px}
 
   .done{
     font-size:clamp(18px,3vw,22px); color:#f5f3ff; margin:8px 0 0; line-height:1.5;
@@ -54,8 +51,8 @@
   .hint{margin-top:36px; font-size:13px; color:#9d99bd; opacity:.8}
 
   .credits{
-    position:fixed; left:0; right:0; bottom:16px; margin:0; z-index:1;
-    text-align:center; font-size:16px; font-weight:700; letter-spacing:.06em; color:#ffffff; text-shadow:0 1px 2px rgba(0,0,0,.9);
+    position:fixed; left:50%; transform:translateX(-50%); width:min(100%,400px); padding:0 12px; box-sizing:border-box; bottom:16px; margin:0; z-index:1; white-space:nowrap;
+    text-align:center; font-size:clamp(9px,3vw,14px); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#ffffff; text-shadow:0 1px 2px rgba(0,0,0,.9);
   }
 </style>
 </head>
@@ -189,7 +186,7 @@
       }
     }
     glows.push({ x, y, life: 0, max: 38, color: c });
-    flash = Math.min(1, flash + 0.85);
+    flash = Math.min(1, flash + 0.5);
   }
 
   function frame() {
@@ -252,7 +249,7 @@
       if (g.life > g.max) { glows.splice(i, 1); continue; }
       const t = g.life / g.max;
       const rad = 60 + 220 * t;
-      const a = 0.32 * (1 - t) * (1 - t);
+      const a = 0.2 * (1 - t) * (1 - t);
       const grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, rad);
       grad.addColorStop(0, hsla(g.color, a));
       grad.addColorStop(1, hsla(g.color, 0));
@@ -300,4 +297,4 @@
   requestAnimationFrame(frame);
 </script>
 </body>
-</html
+</html>
